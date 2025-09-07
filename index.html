@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Celebration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <body><div class="center-column">
+  <h1 class="birthday-title">Happy Birthday!</h1>
+  <div class="carousel-container">
+    <div id="carousel-media">
+      <img id="carousel-img" src="earl1.jpg" alt="Birthday Celebration" style="display:block;">
+      <video id="carousel-video" src="" controls style="display:none; width:350px; height:350px; border-radius:15px;"></video>
+    </div>
+    <audio id="bg-music" src="Download (online-audio-converter.com).mp3" autoplay loop></audio>
+  </div>
+  </div>
+</div>
+  
+</body>
+    <script>
+        const items = [
+    { type: 'img', src: 'earl1.jpg' },
+    { type: 'img', src: 'earl2.jpg' },
+    { type: 'img', src: 'earl3.jpg' },
+    { type: 'img', src: 'earl4.jpg' },
+    { type: 'video',src: 'earl5.mp4'},
+    { type: 'img', src: 'earl6.jpg' },
+    { type: 'img', src: 'earl7.jpg' },
+    { type: 'img', src: 'earl8.jpg' },
+    { type: 'img', src: 'earl9.jpg' }
+    ];
+
+    let current = 0;
+    const img = document.getElementById('carousel-img');
+    const video = document.getElementById('carousel-video');
+    const bgMusic = document.getElementById('bg-music');
+
+    function showItem(index) {
+        if (items[index].type === 'img') {
+        img.src = items[index].src;
+        img.style.display = 'block';
+        video.style.display = 'none';
+        video.pause();
+    } else if (items[index].type === 'video') {
+        video.src = items[index].src;
+        video.muted = (items[index].src === 'earl5.mp4'); 
+        video.style.display = 'block';
+        img.style.display = 'none';
+        video.load();
+        video.play();
+    }
+    }
+
+    bgMusic.volume = 0.5;
+    window.addEventListener('load', () => {
+    bgMusic.play().catch(() => {
+        const resumeAudio = () => {
+        bgMusic.play();
+        window.removeEventListener('click', resumeAudio);
+        };
+        window.addEventListener('click', resumeAudio);
+    });
+    });
+
+    showItem(current);
+    setInterval(() => {
+    current = (current + 1) % items.length;
+    showItem(current);
+    }, 5000);
+
+        showItem(current);
+    </script>
+</body>
+</html>
